@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sand Bar Lunch</title>
+<style>
+:root { --blue:#17577b; --ink:#202020; --description:#535353; }
+* { box-sizing:border-box; }
+body { margin:0; background:#edf4f8; color:var(--ink); font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.4; }
+.menu { max-width:1040px; margin:auto; padding:32px 36px 48px; background:#fff; border-inline:1px solid #c8d9e3; }
+h1 { text-align:center; color:var(--blue); font-size:24px; font-weight:400; letter-spacing:.06em; margin:0 0 32px; }
+.columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; }
+section { margin-bottom:28px; }
+section + section { border-top:1px solid #a8becb; padding-top:22px; }
+h2 { font:normal 21px/1.25 Georgia,'Times New Roman',serif; margin:0 0 16px; padding:3px 8px; background:linear-gradient(90deg,#cdd6df 0%,#dce3e9 58%,white 85%); }
+.greens h2 { background:linear-gradient(90deg,#d0cedd 0%,#e1e0e9 58%,white 85%); }
+.dish { margin:0 0 14px; }
+.dish-line { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+h3 { font-size:15px; line-height:1.3; font-weight:400; color:var(--blue); margin:0; letter-spacing:.035em; }
+.price { color:#111; white-space:nowrap; font-size:16px; font-weight:400; letter-spacing:0; }
+.description { font-size:14px; font-style:normal; color:var(--description); margin:3px 0 0; line-height:1.4; }
+.mark { color:#555; font-size:.8em; letter-spacing:0; white-space:nowrap; }
+.subgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; margin-top:14px; }
+h4 { margin:0 0 5px; font-size:15px; font-weight:400; letter-spacing:.035em; }
+ul { list-style:none; padding:0; margin:0; }
+.choices li { color:var(--blue); line-height:1.3; }
+.extras li { color:var(--description); font-style:italic; line-height:1.4; }
+.extras .priced { display:flex; justify-content:space-between; gap:8px; }
+.extras .price { font-style:normal; }
+.deli-heading { display:flex; align-items:baseline; gap:12px; }
+.deli-heading h2 { flex:1; }
+.main-plates .dish-line { justify-content:flex-start; flex-wrap:wrap; gap:4px 9px; }
+footer { border-top:1px solid #a8becb; padding-top:16px; text-align:center; font-size:14px; line-height:1.4; color:var(--description); }
+footer p { margin:0 0 5px; }
+@media (max-width:700px) {
+ .menu { padding:22px 16px 32px; border-inline:0; }
+ .columns { grid-template-columns:1fr; gap:0; }
+ .columns > div + div > section:first-child { border-top:1px solid #a8becb; padding-top:22px; }
+ h1 { font-size:24px; margin-bottom:24px; }
+ h2 { font-size:22px; }
+ h3,.price,.description,.choices li,.extras li { font-size:18px; }
+ .description,.extras li { font-style:normal; }
+ .dish { margin-bottom:18px; }
+ h4 { font-size:16px; }
+ .subgrid { gap:14px; }
+}
+@media (max-width:360px) { .subgrid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="menu">
+<h1>SAND BAR LUNCH</h1>
+<div class="columns">
+<div>
+<section aria-labelledby="soups">
+<h2 id="soups">SOUPS &amp; SMALL PLATES</h2>
+<article class="dish"><div class="dish-line"><h3>THAI CHICKEN LETTUCE WRAPS <span class="mark" aria-label="gluten free">(GF)</span> <span class="mark" aria-label="heart healthy">(HH)</span></h3><span class="price">$18</span></div><p class="description">Sweet Chili Marinated Grilled Chicken Breast Water Chestnuts, Toasted Peanuts, Carrots, Cucumber, Cilantro, Bean Sprouts, Bibb Lettuce</p></article>
+<article class="dish"><div class="dish-line"><h3>TRUFFLE PARMESAN FRIES <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$10</span></div><p class="description">Shoestring Fries, Chives, White Truffle Oil</p></article>
+<article class="dish"><div class="dish-line"><h3>CHICKEN WINGS <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$15</span></div><p class="description">Eight Wings with a choice of Buffalo, Sweet Chili, or BBQ Served with Crudités and Blue Cheese Sauce</p></article>
+<article class="dish"><div class="dish-line"><h3>VEGETABLE SPRING ROLLS</h3><span class="price">$14</span></div><p class="description">Sweet Chili Sauce</p></article>
+<article class="dish"><div class="dish-line"><h3>PULLED PORK TOSTADAS <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$17</span></div><p class="description">Crispy Corn Tortillas, BBQ Pulled Pork, Avocado, Roasted Corn, Pickled Red Onion, Cilantro, Chipotle Crema</p></article>
+<article class="dish"><div class="dish-line"><h3>SPICY SALMON BITES</h3><span class="price">$17</span></div><p class="description">Crispy Sushi Rice, Avocado, Unagi, Sriracha Aioli</p></article>
+<article class="dish"><div class="dish-line"><h3>COCONUT SHRIMP</h3><span class="price">$18</span></div><p class="description">Coconut Crusted Shrimp, Grilled Corn &amp; Cabbage Slaw, Avocado Pineapple Salsa, Sweet Chili Sauce</p></article>
+<article class="dish"><div class="dish-line"><h3>SOUPS</h3><div class="price">CUP $6<br>BOWL $9</div></div><p class="description">Roasted Tomato &amp; Fennel <span class="mark" aria-label="gluten free">(GF)</span><br>Soup Du Jour</p></article>
+</section>
+<section aria-labelledby="deli">
+<div class="deli-heading"><h2 id="deli">FROM THE DELI BOARD</h2><span class="price">$14</span></div>
+<p class="description">Served with Lettuce, Mayonnaise, Chips, Fruit &amp; Pickle</p>
+<p class="description">Cup of Soup and Half Sandwiches Available for the Same Price</p>
+<div class="subgrid choices">
+<div><h4>CHOOSE A PROTEIN:</h4><ul><li>Lemon Tuna Salad</li><li>Turkey Breast</li><li>Roast Beef</li><li>Ham &amp; Cheese</li><li>Herb Chicken Salad</li><li>Egg Salad</li></ul></div>
+<div><h4>CHOOSE A BREAD:</h4><ul><li>Whole Wheat Pita</li><li>Multi Grain Wheat</li><li>Seedless Rye</li><li>Hearty White</li><li>Spinach Wrap</li><li>Sourdough</li><li>Gluten Free</li></ul></div>
+</div>
+</section>
+<section class="main-plates" aria-labelledby="main-plates">
+<h2 id="main-plates">MAIN PLATES</h2>
+<article class="dish"><div class="dish-line"><h3>SEARED YELLOWFIN TUNA BOWL</h3><span class="price">$35</span> <span class="mark" aria-label="gluten free">(GF)</span></div><p class="description">Coconut Basmati Rice, Ginger-Soy Glazed Vegetables, Roasted Corn, Mango-Pineapple Salsa, Jalapeno-Lime Aioli</p></article>
+<article class="dish"><div class="dish-line"><h3>GRILLED SCOTTISH SALMON</h3><span class="price">$32</span> <span class="mark" aria-label="gluten free">(GF)</span></div><p class="description">Wild Rice, Haricot Vert, Roasted Tomato, Lemon-Herb Butter</p></article>
+<article class="dish"><div class="dish-line"><h3>CHICKEN MILANESE</h3><span class="price">$23</span></div><p class="description">Crispy Chicken Breast, Baby Arugula, Heirloom Cherry Tomato, Shaved Parmigiano Reggiano, Lemon Balsamic Vinaigrette</p></article>
+<article class="dish"><div class="dish-line"><h3>NY STRIP</h3><span class="price">$48</span> <span class="mark" aria-label="gluten free">(GF)</span></div><p class="description">Char-Grilled Center Cut NY Strip Garlic-Herb Smashed Baby Dutch Potatoes, Baby Arugula, Heirloom Tomato, Shaved Parmesan, Lemon Vinaigrette, Maitre d’Hôtel Butter</p></article>
+</section>
+</div>
+<div>
+<section class="greens" aria-labelledby="greens">
+<h2 id="greens">FRESH GREENS</h2>
+<article class="dish"><div class="dish-line"><h3>COBB <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$15/10</span></div><p class="description">Chopped Artisan Greens, Bacon Crumbles, Avocado, Grilled Sweet Corn, Heirloom Cherry Tomato, Chopped Hard Cooked Egg, Maytag Blue Cheese, Buttermilk Ranch Vinaigrette</p></article>
+<article class="dish"><div class="dish-line"><h3>CAESAR</h3><span class="price">$14/9</span></div><p class="description">Chopped Romaine Hearts, Parmigiano Reggiano, Tomato Confit, Herbed Croutons, Marinated Anchovies, Creamy Lemon Garlic Caesar Dressing</p></article>
+<article class="dish"><div class="dish-line"><h3>SUNFLOWER CRUNCH <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$15/10</span></div><p class="description">Artisan Greens, Avocado, Grilled Sweet Corn, Dates, Goat Cheese, Toasted Almonds, Sunflower Seeds, Heirloom Cherry Tomatoes, Ginger Citrus Vinaigrette</p></article>
+<article class="dish"><div class="dish-line"><h3>MEDITERRANEAN CHOPPED <span class="mark" aria-label="gluten free">(GF)</span></h3><span class="price">$15/10</span></div><p class="description">Romaine, Cucumber, Tomato, Roasted Peppers, Kalamata Olives, Feta, Pepperoncini, Crispy Chickpeas, Herb Vinaigrette</p></article>
+<div class="subgrid extras">
+<div><h4>ADD-ON PROTEINS* <span class="mark" aria-label="gluten free">(GF)</span></h4><ul><li class="priced">Shrimp <span class="price">$13</span></li><li class="priced">Marinated Chicken Breast <span class="price">$9</span></li><li class="priced">Scottish Salmon <span class="price">$16</span></li><li class="priced">Yellowfin Tuna <span class="price">$18</span></li></ul></div>
+<div><h4>FEATURED DRESSINGS</h4><ul><li>Ginger Citrus</li><li>Herb Vinaigrette</li><li>Buttermilk Ranch Vinaigrette</li><li>Red Wine Dijon</li><li>Gorgonzola</li></ul></div>
+</div>
+</section>
+<section aria-labelledby="grill">
+<h2 id="grill">GRILL &amp; GRIDDLE</h2>
+<article class="dish"><div class="dish-line"><h3>HAMBURGER</h3><span class="price">$16</span></div><p class="description">House Blend of Chuck, Brisket, and Short Rib, Heirloom Tomato, Butter Lettuce, Onion, Toasted Brioche Bun, Shoestring Fries &amp; Pickle</p></article>
+<article class="dish"><div class="dish-line"><h3>VEGGIE BURGER <span class="mark" aria-label="vegetarian">(V)</span></h3><span class="price">$17</span></div><p class="description">Vine Ripe Tomato, Butter Lettuce, Onion, Toasted Brioche Bun, Shoestring Fries &amp; Pickle</p></article>
+<article class="dish"><div class="dish-line"><h3>ALL BEEF HOT DOG</h3><span class="price">$12</span></div><p class="description">Griddled Bun, Shoestring Fries, &amp; Chopped Onion</p></article>
+<article class="dish"><div class="dish-line"><h3>CHICKEN QUESADILLA</h3><span class="price">$18</span></div><p class="description">Cheddar Jack Cheese, Roasted Bell Peppers &amp; Onions Served with Salsa, Guacamole, Cilantro Sour Cream</p></article>
+<article class="dish"><div class="dish-line"><h3>BLACKENED MAHI SANDWICH</h3><span class="price">$22</span></div><p class="description">Blackened Mahi, Grilled Corn &amp; Cabbage Slaw, Avocado, Key Lime Aioli, Toasted Brioche, Shoestring Fries &amp; Pickle</p></article>
+<article class="dish"><div class="dish-line"><h3>TWO EGG BREAKFAST</h3><span class="price">$13</span></div><p class="description">Choice of Over Easy, Sunny Side Up, Over Medium or Omelette, Served with Cajun Potatoes, Bacon, Fruit &amp; Choice of Toast</p></article>
+<article class="dish"><div class="dish-line"><h3>ITALIAN SAUSAGE &amp; PEPPER FOCACCIA</h3><span class="price">$18</span></div><p class="description">Grilled Italian Sausage, Roasted Peppers &amp; Onions, Provolone, Baby Arugula, Calabrian Pepper Aioli, Toasted Ciabatta, Shoestring Fries &amp; Pickle</p></article>
+</section>
+
+</div>
+</div>
+<footer><p>*Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.</p><p>gluten free (GF) &nbsp; vegetarian (V) &nbsp; heart healthy (HH)</p></footer>
+</main>
+</body>
+</html>
