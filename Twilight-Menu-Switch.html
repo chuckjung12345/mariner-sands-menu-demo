@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open the original Twilight Mexican Buffet PDF or the easy-to-read phone menu.">
+  <title>Twilight Mexican Buffet | Display Options</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.45 Arial, sans-serif;
+      color: #172442;
+      background: #fbf3e7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    #display-options {
+      max-width: 40rem;
+      margin: clamp(1rem, 7vw, 4rem) auto;
+      padding: 0 1rem;
+    }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font: 700 clamp(1.7rem, 6vw, 2.35rem)/1.15 Georgia, serif;
+    }
+    h2 { font-size: 1.15rem; }
+    .option {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #fffaf3;
+      border: 1px solid #cb9983;
+      border-radius: .45rem;
+    }
+    .option p { margin-top: .25rem; }
+    .menu-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+      margin-top: .65rem;
+    }
+    a { color: #833112; text-underline-offset: .16em; }
+    .menu-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .4rem .8rem;
+      border: 1px solid #a53813;
+      border-radius: .32rem;
+      font-weight: 700;
+    }
+    .menu-links a:hover { background: #f5e5d6; }
+    a:focus-visible { outline: 3px solid #172442; outline-offset: 2px; }
+    .view-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .4rem 1rem;
+      padding: .6rem 1rem;
+      background: #f5e5d6;
+    }
+    iframe { display: block; width: 100%; border: 0; }
+    .pdf { height: max(26rem, calc(100dvh - 3.5rem)); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="display-options">
+      <h1>Twilight Mexican Buffet</h1>
+      <section class="option" aria-labelledby="manual-heading">
+        <h2 id="manual-heading">Option 1. Choose your format</h2>
+        <div class="menu-links">
+          <span>Twilight Menu</span>
+          <a href="twilight-original.pdf" aria-label="Twilight Menu, original PDF">PDF</a>
+          <a href="twilight-mobile.html" aria-label="Twilight Menu, mobile version">Mobile</a>
+        </div>
+      </section>
+      <section class="option" aria-labelledby="auto-heading">
+        <h2 id="auto-heading">Option 2. Let your screen decide</h2>
+        <p>Opens the original PDF on a wide screen and the mobile menu on a smaller screen.</p>
+        <div class="menu-links">
+          <a href="?view=auto" aria-label="Twilight Menu, choose automatically">Twilight Menu</a>
+        </div>
+      </section>
+    </div>
+    <section id="menu-view" aria-label="Twilight Mexican Buffet menu" hidden>
+      <nav class="view-links" aria-label="Menu viewing options">
+        <a href="?">Display options</a>
+        <a id="standalone" target="_blank" rel="noopener"></a>
+      </nav>
+      <div id="viewer"></div>
+    </section>
+  </main>
+  <script>
+    const formats = {
+      pdf: { url: 'twilight-original.pdf', label: 'Original PDF', action: 'Open full PDF' },
+      mobile: { url: 'twilight-mobile.html', label: 'Mobile menu', action: 'Open mobile menu on its own' },
+    };
+    const requested = new URLSearchParams(location.search).get('view');
+    const wideScreen = matchMedia('(min-width: 760px)');
+    const viewer = document.querySelector('#viewer');
+    const standalone = document.querySelector('#standalone');
+    let displayed;
+    let sizeObserver;
+
+    function showMenu() {
+      const selected = requested === 'auto' ? (wideScreen.matches ? 'pdf' : 'mobile') : requested;
+      if (selected === displayed) return;
+      displayed = selected;
+      const format = formats[selected];
+      standalone.href = format.url;
+      standalone.textContent = format.action;
+
+      sizeObserver?.disconnect();
+      const frame = document.createElement('iframe');
+      frame.className = selected;
+      frame.title = format.label;
+      if (selected === 'mobile') {
+        frame.addEventListener('load', () => {
+          if (!frame.isConnected) return;
+          const menu = frame.contentDocument?.querySelector('main');
+          if (!menu) return;
+          const fitMenu = () => {
+            frame.style.height = Math.ceil(menu.getBoundingClientRect().bottom) + 'px';
+          };
+          fitMenu();
+          sizeObserver = new ResizeObserver(fitMenu);
+          sizeObserver.observe(menu);
+        });
+      }
+      frame.src = format.url;
+      viewer.replaceChildren(frame);
+    }
+
+    if (requested === 'auto' || Object.hasOwn(formats, requested)) {
+      document.querySelector('#display-options').hidden = true;
+      document.querySelector('#menu-view').hidden = false;
+      showMenu();
+      if (requested === 'auto') wideScreen.addEventListener('change', showMenu);
+    }
+  </script>
+</body>
+</html>

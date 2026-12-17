@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Twilight “Mexican” Buffet</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf3e7;
+      --ink: #172442;
+      --accent: #a53813;
+      --trim: #eb784b;
+      --rule: #e8bcaa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.48 Arial, sans-serif;
+    }
+
+    .menu {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 5.4vw, 26px) 30px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .masthead {
+      margin: 0 -4px;
+      padding: 14px 4px 16px;
+      border-top: 5px solid var(--trim);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead::before {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 8px;
+      margin: 0 auto 8px;
+      background: radial-gradient(circle at 6px 0, var(--trim) 5px, transparent 5.5px)
+        left top / 12px 8px repeat-x;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+
+    h1 {
+      font: 700 clamp(29px, 8vw, 36px)/1.06 Georgia, serif;
+      letter-spacing: -.025em;
+    }
+
+    h1 span { display: block; }
+
+    .menu-section { padding: 18px 0; }
+
+    .menu-section + .menu-section {
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .dishes {
+      margin-top: 11px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dishes li + li { margin-top: 12px; }
+
+    h3 {
+      font-size: 16px;
+      line-height: 1.3;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+
+    .dishes p { margin-top: 3px; }
+
+    .burger {
+      margin: 1px auto 18px;
+      padding: 13px 11px;
+      border: 2px solid var(--trim);
+    }
+
+    .burger p,
+    .dessert p { margin-top: 7px; }
+
+    .dessert { padding: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <main class="menu">
+    <header class="masthead">
+      <h1>Twilight <span>“Mexican” Buffet</span></h1>
+    </header>
+
+    <section class="menu-section" aria-labelledby="soup-salad">
+      <h2 id="soup-salad">Soup &amp; Salad Bar</h2>
+      <ul class="dishes">
+        <li><h3>Creamy Poblano &amp; Mushroom Soup (GF)</h3></li>
+        <li><h3>Chicken &amp; White Bean Chili (GF)</h3></li>
+        <li>
+          <h3>Tijuana Chopped Salad (GF)</h3>
+          <p>Artisan Greens, Black Beans, Roasted Corn, Cherry Tomatoes, Bell Pepper, Cojita, Crispy Tortilla Strips, Cilantro Lime Vinaigrette</p>
+        </li>
+        <li>
+          <h3>Mexican Caesar</h3>
+          <p>Romaine, Cojita Cheese, Pepitas, Cornbread Croutons, Chipotle Caesar Dressing</p>
+        </li>
+        <li>
+          <h3>Citrus, Jicama &amp; Cucumber Salad (GF)</h3>
+          <p>Jicama, Cucumber, Cara Cara Orange, Grapefruit, Shaved Red Onion, Fresh Mint, Toasted Pumpkin Seeds, Cilantro-Lime Vinaigrette</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="menu-section" aria-labelledby="entrees">
+      <h2 id="entrees">Entrees</h2>
+      <ul class="dishes">
+        <li>
+          <h3>Grilled Fresh Catch (GF)</h3>
+          <p>Jalapeno Lemon Butter, Mango Relish</p>
+        </li>
+        <li>
+          <h3>Carne Asada (GF)</h3>
+          <p>Smoked &amp; Grilled Tri-Tip, Chimichurri, Horseradish Cream</p>
+        </li>
+        <li>
+          <h3>Fajita &amp; Taco Station</h3>
+          <p>Roasted Pork, Chipotle Grilled Chicken Thighs, Fire Roasted Peppers &amp; Onions, Roasted Mushrooms, Cheddar Jack Cheese, Diced Tomatoes, Shaved Radish, Sour Cream, Shredded Lettuce, Hard &amp; Soft Shell Tacos (GF)</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="menu-section" aria-labelledby="accompaniments">
+      <h2 id="accompaniments">Accompaniments</h2>
+      <ul class="dishes">
+        <li>
+          <h3>Nacho Bar</h3>
+          <p>Guacamole, Pico de Gallo, Queso Fresco, Pickled Onions, Chorizo con Queso, Crispy Tortillas (GF)</p>
+        </li>
+        <li>
+          <h3>Braised Black Beans (GF)</h3>
+          <p>Cumin, Garlic, Aleppo Pepper</p>
+        </li>
+        <li>
+          <h3>Saffron Rice (GF)</h3>
+          <p>Butter, Onion, Herbs</p>
+        </li>
+        <li>
+          <h3>Corn Esquites (GF)</h3>
+          <p>Cojita Cheese, Avocado Poblano Crema, Tajin</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="burger" aria-labelledby="burger">
+      <h2 id="burger">A La Carte CBS Burger $16</h2>
+      <p>Available upon request, with Shoestring Fries &amp; Pickle</p>
+    </section>
+
+    <section class="dessert" aria-labelledby="dessert">
+      <h2 id="dessert">Dessert</h2>
+      <p>Assorted Pastries &amp; Pies, Ice Cream Bar with Assorted Toppings</p>
+    </section>
+  </main>
+</body>
+</html>
